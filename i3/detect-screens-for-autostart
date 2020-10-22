@@ -1,0 +1,70 @@
+#!/bin/bash
+
+# file: detect-screen
+# desc: execute some startup command for i3wm
+
+## {{{ Determine connected monitors
+
+# declare -A screens=()
+
+hdmi_yes=0
+dvi_yes=0
+vga_yes=0
+dp_yes=0
+any_yes=0
+edp_yes=0
+
+for i in $(echo "eDP DP DVI HDMI VGA"); do
+    # echo "start with $screen"
+    # eval "${name_}$i=lesultat"
+    declare -n name="name_$i"
+    declare -n screen="screen_$i"
+    declare -n yes="yes_$i"
+
+    xrandr | grep -Eq "^$i\-[12345] connected" && yes=1 && any_yes=1
+    name="$(xrandr | grep -E "^$i\-[12345] connected" | awk '{print $1}')"
+    screen="$(xrandr | grep -E "^$i\-[12345] connected" -A1| tail -n 1 | awk '{print $1}')"
+    # echo "name : ${!name} - $name"
+
+    #echo "{{{"
+    #echo "${!name}    $name"
+    #echo "${!screen}  $screen"
+    #echo "${!yes}     $yes"
+    #echo "}}}"
+    # if [[ $yes -eq 1 ]]; then
+    #     echo "$name $screen"
+    # fi
+done
+
+# echo "FINAL:"
+# echo "DP:    name=$name_DP      yes=$yes_DP    screen=$screen_DP any_yes=$any_yes"
+# echo "HDMI:  name=$name_HDMI    yes=$yes_HDMI screen=$screen_HDMIany_yes=$any_yes"
+# echo "VGA:   name=$name_VGA     yes=$yes_VGA   screen=$screen_VGA any_yes=$any_yes"
+# echo "eDP:   name=$name_eDP     yes=$yes_eDP   screen=$screen_eDP any_yes=$any_yes"
+
+# echo $HDMI_yes
+# echo $DVI_yes
+# echo $VGA_yes
+# echo $DP_yes
+# echo $ANY_yes
+# echo $EDP_yes
+# exit
+
+
+xrandr | grep -Eq "DP\-[12345] connected" && dp_yes=1 && any_yes=1
+xrandr | grep -Eq "DVI-I-[12345] connected" && dvi_yes=1 && any_yes=1
+xrandr | grep -Eq "HDMI-[12345] connected" && hdmi_yes=1 && any_yes=1
+xrandr | grep -Eq "VGA-[12345] connected" && vga_yes=1 && any_yes=1
+xrandr | grep -Eq "eDP-[12345] connected" && edp_yes=1 && any_yes=1
+
+hdmi=$(xrandr | grep -E "HDMI-[12345] connected" | grep -oE "HDMI-[12345]")
+if [[ -n $hdmi ]]; then
+    hdmi_x=$(xrandr | grep -E "HDMI-[12345] connected" -A1| tail -n 1 | awk '{print $1}')
+fi
+
+dvi=$(xrandr | grep -E "DVI-I-[12345] connected" | grep -oE "DVI-I-[12345]")
+vga=$(xrandr | grep -E "VGA-[12345] connected" | grep -oE "VGA-[12345]")
+dp=$(xrandr | grep -E "DP-[12345] connected" | grep -oE "DP=-[12345]")
+edp=$(xrandr | grep -E "eDP-[12345] connected" | grep -oE "eDP=-[12345]")
+
+echo "${vga_yes}${dvi_yes}${hdmi_yes}${dp_yes}${edp_yes}"

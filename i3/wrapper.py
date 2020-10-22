@@ -31,6 +31,10 @@ import json
 import commands
 #import colored
 
+def get_pomodoro_status():
+  # TODO: afficher les racourcis
+  return 'Pomo (f9/f10) : ' + commands.getoutput("python3 ~/.dotfiles/i3/i3-gnome-pomodoro/i3_gnome_pomodoro/pomodoro_client.py status");
+
 def get_keyboard():
    """ Get the current keyboard layout. """
    #return os.system('setxkbmap -print | grep xkb_symbols | awk -F"+" "{print $2}"')
@@ -38,14 +42,14 @@ def get_keyboard():
 
    if output == 'fr(lafayette)':
      keyboard = {
-       "desc":"Lafa",
+       "desc":"Qwerty-Lafayette",
        "color":"#80ff00",
      }
    else:
      if output == 'us':
        keyboard = {
          "desc" :output,
-         "color":"#8000ff"
+         "color":"#8080ff" # "color":"#8080ff"
        }
      else:
        keyboard = {
@@ -93,9 +97,21 @@ if __name__ == '__main__':
         j = json.loads(line)
         # insert information into the start of the json, but could be anywhere
         # CHANGE THIS LINE TO INSERT SOMETHING ELSE
-        keyboard = get_keyboard();
+        pomodoro = get_pomodoro_status();
+        # pomodoro = "todo"
         j.insert(0, {
-          'full_text' : 'K:%s' % keyboard["desc"],
+          # 'full_text'  : '⌚  %s ' % pomodoro,
+          'full_text'  : '%s ' % pomodoro,
+          'name'       : 'pomodoro',
+          #'background' : keyboard["bgcolor"],
+          #'background_color' : keyboard["bgcolor"],
+          # 'color'      : "#80800",
+          # 'background' : "#80ff00"
+        })
+
+        keyboard = get_keyboard();
+        j.insert(1, {
+          'full_text' : '⌨ %s' % keyboard["desc"],
           'name'    : 'keyboard',
           #'background' : keyboard["bgcolor"],
           #'background_color' : keyboard["bgcolor"],

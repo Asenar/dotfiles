@@ -1,0 +1,29 @@
+#!/bin/bash
+# File: autoconfig-xrandr
+# Desc: Detect all connected screens and run xrandr to extends desktop
+# Author: Michaël Marinetti
+
+direction='left'
+xrandr=$(which xrandr)
+
+args=''
+while read screen_resolution; do
+
+    screen=$(echo $screen_resolution|awk '{print $1}')
+    resolution=$(echo $screen_resolution|awk '{print $2}')
+    # echo "read: $screen_resolution"
+    if [[ -z $args ]]; then
+        args="--output ${screen} --mode ${resolution}"
+    else
+        args="$args --output ${screen} --mode ${resolution} --${direction}-of ${previous_screen}"
+    fi
+    previous_screen=$screen
+
+done < <($(dirname $0)/detect-screens eDP DP DVI HDMI VGA)
+
+$xrandr $args
+error=$?
+if [[ $error -ne 0 ]]; then
+    echo "Une erreur est survenue : $error"
+fi
+exit $error
