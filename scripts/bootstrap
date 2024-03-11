@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 #
-# bootstrap installs things.
+# execute me to add symlink and generate files in $HOME
 
-# DOTFILES_ROOT="`pwd`"
 DOTFILES_ROOT="$HOME/.dotfiles"
 
 set -e

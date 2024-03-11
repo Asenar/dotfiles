@@ -19,8 +19,8 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=5000
-HISTFILESIZE=10000
+HISTSIZE=500000
+HISTFILESIZE=1000000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -139,7 +139,7 @@ GIT_PS1_SHOWSTASHSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWCOLORHINTS=2
 # can be verbose, legacy, git, auto, svn
-GIT_PS1_SHOWUPSTREAM="legacy"
+GIT_PS1_SHOWUPSTREAM="git"
 # PS1="$CYAN\$(date +%H:%M)$TXTRST $BLUE\w$TXTRST"'$(__git_ps1 "(%s)") '
 # PS1='[\u@\h \W$(__git_ps1 " (%s)")]\$ '
 PS1=""
@@ -183,18 +183,19 @@ alias vimt='vim +":tab sball"'
 
 export LC_TIME=fr_FR.UTF-8
 
+# change chmod for new files (can simplify things for automated script)
+#    * 002 - rw-rw-r--
+#    * 022 : rw-r--r--
 # umask 002
 # display path in terminal window title
 #PROMPT_COMMAND='echo -ne "\033]0;${PWD}\007"'
 # show cowsay in new terms :)
 fortune=$(which fortune)
-fortune_exists=$?
 cowsay=$(which cowsay)
-cowsay_exists=$?
-if [ $cowsay_exists -eq 0 ]; then
-  $fortune -a | $cowsay -f $(ls /usr/share/cowsay/cows/ | shuf -n1)
+if [ -n $fortune -a -n $cowsay ]; then
+  $fortune | $cowsay -f $(ls /usr/share/cowsay/cows/ | shuf -n1)
 else
-  echo "Do I forgot to install fortune and cowsay ?"
+  echo "Did I forget to install fortune and cowsay ?"
 fi
 
 # function man()
@@ -214,3 +215,23 @@ if [ -f ~/.bashrc_local ]; then
     source ~/.bashrc_local
 fi
 
+
+PATH=$HOME/bin:$PATH
+
+# {{{ fix "Error connecting to agent: Connection refused"
+#     eval `ssh-agent -s`
+export SSH_AUTH_SOCK=~/.ssh/ssh-agent.from_bashrc.sock
+ssh-add -l 2>/dev/null >/dev/null
+if [ $? -ge 2 ]; then
+  ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+fi
+# }}}  fix "Error connecting to agent: Connection refused"
+
+# {{{ for perltidy
+PATH="$HOME/perl5/bin${PATH:+:${PATH}}"; export PATH;
+PERL5LIB="$HOME/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
+PERL_LOCAL_LIB_ROOT="$HOME/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
+PERL_MB_OPT="--install_base \"$HOME/perl5\""; export PERL_MB_OPT;
+PERL_MM_OPT="INSTALL_BASE=$HOME/perl5"; export PERL_MM_OPT;
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+# }}} for perltidy

@@ -10,7 +10,8 @@ sb = show-branch
 co = checkout
 # Commit
 ci = commit
-# Log history (requires git 1.8.3  for "%C(auto)" ) : display short sha1, refs (branches,tags), log msg, relative datetime and author
+# Log history (requires git 1.8.3  for "%C(auto)" ) :
+#     display short sha1, refs (branches,tags), log msg, relative datetime and author
 # %C(auto): to use colors defined in [color] section
 # %h      : abbreviated sha1
 # %Creset : to reset color
@@ -21,20 +22,36 @@ ci = commit
 
 lg =  log --graph --date-order --first-parent \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
+# --simplify-by-decoration to display only last leaf of branches
+lgs = lgb --simplify-by-decoration
+
+# --parents to visualize merged branches instead of only the merge commit
+lgparents =  log --graph --date-order --parents \
+    --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
+
+# exclude branches that starts by `ignore/`, contains draft or tmp, or renovate (renovate bot)
+lgia =  log --exclude=ignore/* --exclude=*renovate* --exclude=*tmp* --exclude=*draft* --all --graph --date-order --first-parent \
+    --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 l = log --graph --decorate --abbrev-commit --pretty=oneline \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 lgb = log --graph --date-order --branches --first-parent \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
-lga = log --graph --date-order --branches --remotes=origin \
+# show all local branches & branches from remote repository «origin» (useful when several remotes)
+lgo = log --graph --date-order --remotes=origin \
   --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 
-lf =  log --stat \
-    --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
+lga = log --graph --date-order --all \
+  --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 
+
+lf =  log --stat
+
+# {{{ my firsts shortcut nostalgia
 h = log --graph --decorate --abbrev-commit --pretty=oneline
 ha = log --graph --decorate --all --abbrev-commit --pretty=oneline
 h2 = log --graph --decorate --pretty=format:'%h | %an (%ad) - %s' --date=local --abbrev-commit
 h2a = log --graph --decorate --all --pretty=format:'%h | %an (%ad) - %s' --date=local --abbrev-commit
+# }}}  my firsts shortcut nostalgia
 
 # you can copy or link to /usr/local/bin/git-diff-prev f
 diffprev = !$HOME/.dotfiles/bin/git-diff-prev
