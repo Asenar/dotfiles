@@ -26,36 +26,58 @@
 # 2, as published by Sam Hocevar. See http://sam.zoy.org/wtfpl/COPYING for more
 # details.
 
+import os
 import sys
 import json
-import commands
+import subprocess
 #import colored
 
 def get_pomodoro_status():
   # TODO: afficher les racourcis
-  return 'Pomo (f9/f10) : ' + commands.getoutput("python3 ~/.dotfiles/i3/i3-gnome-pomodoro/i3_gnome_pomodoro/pomodoro_client.py status");
+  return 'Pomo (f9/f10) : ' + subprocess.getoutput("python3 ~/.dotfiles/i3/i3-gnome-pomodoro/i3_gnome_pomodoro/pomodoro_client.py status");
 
 def get_keyboard():
    """ Get the current keyboard layout. """
    #return os.system('setxkbmap -print | grep xkb_symbols | awk -F"+" "{print $2}"')
-   output = commands.getoutput("setxkbmap -print | grep xkb_symbols | awk -F'+' '{print $2}'")
+   # output = commands.getoutput("setxkbmap -print | grep xkb_symbols | awk -F'+' '{print $2}'")
+   output = "pouet"
 
-   if output == 'fr(lafayette)':
-     keyboard = {
-       "desc":"Qwerty-Lafayette",
-       "color":"#80ff00",
-     }
-   else:
-     if output == 'us':
-       keyboard = {
-         "desc" :output,
-         "color":"#8080ff" # "color":"#8080ff"
-       }
-     else:
-       keyboard = {
-         "desc" :output,
-         "color":"#80ffff"
-       }
+   if os.getenv("XDG_SESSION_TYPE") == "x11":
+       output = subprocess.getoutput("setxkbmap -print | grep xkb_symbols | awk -F'+' '{print $2}'")
+       if output == 'fr(lafayette)':
+         keyboard = {
+           "desc":"Qwerty-Lafayette",
+           "color":"#80ff00",
+         }
+       else:
+         if output == 'us':
+           keyboard = {
+             "desc" :output,
+             "color":"#8080ff" # "color":"#8080ff"
+           }
+         else:
+           keyboard = {
+             "desc" :output,
+             "color":"#80ffff"
+           }
+   if os.getenv("XDG_SESSION_TYPE") == "wayland":
+       output = subprocess.getoutput("swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name' | awk -F'\"' '{print $2}'")
+       if output == 'French (Qwerty-Lafayette)':
+         keyboard = {
+           "desc":"Qwerty-Lafayette",
+           "color":"#80ff00",
+         }
+       else:
+         if output == 'English (US)':
+           keyboard = {
+             "desc" :output,
+             "color":"#8080ff" # "color":"#8080ff"
+           }
+         else:
+           keyboard = {
+             "desc" :output,
+             "color":"#80ffff"
+           }
    return keyboard
 
 def get_governor():
@@ -97,8 +119,8 @@ if __name__ == '__main__':
         j = json.loads(line)
         # insert information into the start of the json, but could be anywhere
         # CHANGE THIS LINE TO INSERT SOMETHING ELSE
-        pomodoro = get_pomodoro_status();
-        # pomodoro = "todo"
+        # pomodoro = get_pomodoro_status();
+        pomodoro = "todo"
         j.insert(0, {
           # 'full_text'  : '⌚  %s ' % pomodoro,
           'full_text'  : '%s ' % pomodoro,
@@ -110,6 +132,7 @@ if __name__ == '__main__':
         })
 
         keyboard = get_keyboard();
+        # print(keyboard)
         j.insert(1, {
           'full_text' : '⌨ %s' % keyboard["desc"],
           'name'    : 'keyboard',
