@@ -175,10 +175,11 @@ show_marks yes
 workspace_layout tabbed
 
 # default mode: <normal|1pixel|none>
-new_window 1pixel
-new_float normal
+# deprecated: new_window 1pixel
+# deprecated: new_float normal
 # default_border normal 4
 # default_border none
+default_border pixel 1
 default_floating_border normal
 # gaps inner 6
 
