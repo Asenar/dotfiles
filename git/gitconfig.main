@@ -20,7 +20,7 @@ ci = commit
 # %ad     : author date (will follow --date directive) (and not commiter date)
 # %an     : author name (can be %cn for commiter name)
 
-lg =  log --graph --date-order --first-parent \
+lg =  log --graph --date-order \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 # --simplify-by-decoration to display only last leaf of branches
 lgs = lgb --simplify-by-decoration
@@ -34,7 +34,7 @@ lgia =  log --exclude=ignore/* --exclude=*renovate* --exclude=*tmp* --exclude=*d
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 l = log --graph --decorate --abbrev-commit --pretty=oneline \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
-lgb = log --graph --date-order --branches --first-parent \
+lgb = log --graph --date-order --branches \
     --pretty=format:'%C(auto)%h%Creset %C(auto)%d%Creset %s %C(green)(%ad) %C(bold cyan)<%an>%Creset'
 # show all local branches & branches from remote repository «origin» (useful when several remotes)
 lgo = log --graph --date-order --remotes=origin \
