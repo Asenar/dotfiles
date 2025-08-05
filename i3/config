@@ -61,7 +61,7 @@
 # }}}
 # AUTODEFINE SCREENS VARS
 set $screen0 eDP-1
-set $bar_conf0=/home/michael/.i3/bars/bar-0.conf
+set $bar_conf0 /home/michael/.i3/bars/bar-0.conf
 # config i3bar bar-screen0
 # Statusline (i3bar)
 bar {
@@ -70,22 +70,22 @@ bar {
   # TODO: remove redundant battery information from the status line
   #status_command i3status
   #status_command ~/.dotfiles/i3/keymap.sh
-  # status_command i3status --config ~/.dotfiles/i3/bars/bar-0.conf | python2 ~/.dotfiles/i3/status-pomodoro-keyboard.py
-  status_command i3status --config ~/.dotfiles/i3/bars/bar-0.conf | python2 ~/.dotfiles/i3/wrapper.py
+  # status_command i3status --config $bar_conf0
+  status_command i3status --config $bar_conf0 | python3 ~/.dotfiles/i3/wrapper.py
   position bottom
   mode dock
 # tray_output <none|primary|output>
   tray_output $screen0
 #  font pango:DejaVu Sans Mono 8
-  #font pango:Inconsolata Sans Mono 10
-  font pango:Source Code Pro Medium 10
+  font pango:Inconsolata Sans Mono 10
+  # font pango:Source Code Pro Medium 10
   workspace_buttons yes
   binding_mode_indicator yes
-  colors{
+  colors {
       # solarized
       background #073642
       statusline #eee8d5
-    separator #666666
+      separator #666666
 
     focused_workspace  #4c7899 #285577 #ffffff
     active_workspace   #33aaaa #5f676a #ffffff
@@ -96,7 +96,7 @@ bar {
 
 set $screen1 HDMI-1
 # set $screen1 $screen0
-set $bar_conf1=/home/michael/.i3/bars/bar-1.conf
+set $bar_conf1 /home/michael/.i3/bars/bar-1.conf
 # config i3bar bar-screen1
 
 bar {
@@ -106,13 +106,14 @@ bar {
   position bottom
   status_command i3status --config /home/michael/.i3/bars/bar-1.conf
   mode dock
-  font pango:Source Code Pro Medium 10
+  font pango:Inconsolata Sans Mono 10
+  # font pango:Source Code Pro Medium 10
   #mode hide
   # tray_output $screen1
   workspace_buttons yes
   # binding_mode_indicator yes
   tray_padding 20
-  colors{
+  colors {
     # solarized
     background #205F20
     statusline #ffffff
@@ -150,7 +151,8 @@ set $terminal terminator
 # use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
-focus_on_window_activation none # <smart|urgent|focus|none>
+# <smart|urgent|focus|none>
+focus_on_window_activation none
 show_marks yes
 
 # define your preferred application launcher
@@ -175,6 +177,10 @@ workspace_layout tabbed
 # default mode: <normal|1pixel|none>
 new_window 1pixel
 new_float normal
+# default_border normal 4
+# default_border none
+default_floating_border normal
+# gaps inner 6
 
 
 # Default color theme:
@@ -269,6 +275,7 @@ for_window [window_role="dialog"]      floating enable
 for_window [instance="^feh$"]          floating enable
 for_window [title="^Terminator Layout Launcher"]      floating enable
 for_window [class="^Slack"]      floating enable
+for_window [class="^com-intellij-updater"]      floating enable
 #for_window [title="Video"]      floating enable
 
 # }}}
@@ -279,35 +286,35 @@ for_window [class="^Slack"]      floating enable
 #|=============================================================================
 
 # Switch between Tabbed/Stacking/Divided/Fullscreen modes         ($mod+[asdf])
-bind $mod+38 layout tabbed
-bind $mod+39 layout stacked
-bind $mod+40 layout default
-bind $mod+41 fullscreen
+bindcode $mod+38 layout tabbed
+bindcode $mod+39 layout stacked
+bindcode $mod+40 layout default
+bindcode $mod+41 fullscreen
 
 # Switch between Tabbed/Stacking/Divided/Fullscreen modes         ($mod+x)
 #bind $mod+53 layout toggle all
 bindsym --release $mod+x exec --no-startup-id import /tmp/latest-screenshot.png
 
 # écran complet, touche impr ecran
-bind 107 exec --no-startup-id import /tmp/latest-printscreen.png
+bindcode 107 exec --no-startup-id import /tmp/latest-printscreen.png
 
 # Toggle global fullscreen                                       ($mod+shift+f)
-bind $mod+Shift+41 fg
+bindcode $mod+Shift+41 fg
 
 # Switch between tiling/floating layers                            ($mod+Space)
-bind $mod+65 focus mode_toggle
+bindcode $mod+65 focus mode_toggle
 
 # Send client to tiling/floating layer                       ($mod+Shift+Space)
-bind $mod+Shift+65 floating toggle
+bindcode $mod+Shift+65 floating toggle
 
 # Kill current window                                                  ($mod+w)
-bind $mod+25 kill
+bindcode $mod+25 kill
 
 # Focus Window, Vim-style                                         ($mod+[hjkl])
-bind $mod+43 focus left
-bind $mod+44 focus down
-bind $mod+45 focus up
-bind $mod+46 focus right
+bindcode $mod+43 focus left
+bindcode $mod+44 focus down
+bindcode $mod+45 focus up
+bindcode $mod+46 focus right
 # Focus Window, using cursor keys                                 ($mod+arrows)
 #bindsym $mod+Left  focus left
 #bindsym $mod+Down  focus down
@@ -315,10 +322,10 @@ bind $mod+46 focus right
 #bindsym $mod+Right focus right
 
 # Move Focused Window, Vim-style                            ($mod+Shift+[hjkl])
-bind $mod+Shift+43 move left
-bind $mod+Shift+44 move down
-bind $mod+Shift+45 move up
-bind $mod+Shift+46 move right
+bindcode $mod+Shift+43 move left
+bindcode $mod+Shift+44 move down
+bindcode $mod+Shift+45 move up
+bindcode $mod+Shift+46 move right
 # Move Focused Window, using cursor keys                    ($mod+Shift+arrows)
 #bindsym $mod+Shift+Left  move left
 #bindsym $mod+Shift+Down  move down
@@ -326,32 +333,32 @@ bind $mod+Shift+46 move right
 #bindsym $mod+Shift+Right move right
 
 # Workspaces [1…12]                                       ($mod+[1234567890-=])
-bind $mod+10 workspace $w01
-bind $mod+11 workspace $w02
-bind $mod+12 workspace $w03
-bind $mod+13 workspace $w04
-bind $mod+14 workspace $w05
-bind $mod+15 workspace $w06
-bind $mod+16 workspace $w07
-bind $mod+17 workspace $w08
-bind $mod+18 workspace $w09
-bind $mod+19 workspace $w10
-bind $mod+20 workspace $w11
-bind $mod+21 workspace $w12
+bindcode $mod+10 workspace $w01
+bindcode $mod+11 workspace $w02
+bindcode $mod+12 workspace $w03
+bindcode $mod+13 workspace $w04
+bindcode $mod+14 workspace $w05
+bindcode $mod+15 workspace $w06
+bindcode $mod+16 workspace $w07
+bindcode $mod+17 workspace $w08
+bindcode $mod+18 workspace $w09
+bindcode $mod+19 workspace $w10
+bindcode $mod+20 workspace $w11
+bindcode $mod+21 workspace $w12
 
 # Move to Workspace [1…12]                          ($mod+Shift+[1234567890-=])
-bind $mod+Shift+10 move workspace $w01
-bind $mod+Shift+11 move workspace $w02
-bind $mod+Shift+12 move workspace $w03
-bind $mod+Shift+13 move workspace $w04
-bind $mod+Shift+14 move workspace $w05
-bind $mod+Shift+15 move workspace $w06
-bind $mod+Shift+16 move workspace $w07
-bind $mod+Shift+17 move workspace $w08
-bind $mod+Shift+18 move workspace $w09
-bind $mod+Shift+19 move workspace $w10
-bind $mod+Shift+20 move workspace $w11
-bind $mod+Shift+21 move workspace $w12
+bindcode $mod+Shift+10 move workspace $w01
+bindcode $mod+Shift+11 move workspace $w02
+bindcode $mod+Shift+12 move workspace $w03
+bindcode $mod+Shift+13 move workspace $w04
+bindcode $mod+Shift+14 move workspace $w05
+bindcode $mod+Shift+15 move workspace $w06
+bindcode $mod+Shift+16 move workspace $w07
+bindcode $mod+Shift+17 move workspace $w08
+bindcode $mod+Shift+18 move workspace $w09
+bindcode $mod+Shift+19 move workspace $w10
+bindcode $mod+Shift+20 move workspace $w11
+bindcode $mod+Shift+21 move workspace $w12
 
 # }}}
 
@@ -402,10 +409,10 @@ for_window [title="Playwright Inspector"] floating enable
 
 # Resize Containers, Vim-style                            ($mod+Control+[hjkl])
 # see http://bugs.i3wm.org/report/ticket/576
-bind $mod+Control+43 resize shrink right 10 px or 5 ppt
-bind $mod+Control+44 resize grow   down  10 px or 5 ppt
-bind $mod+Control+45 resize shrink down  10 px or 5 ppt
-bind $mod+Control+46 resize grow   right 10 px or 5 ppt
+bindcode $mod+Control+43 resize shrink right 10 px or 5 ppt
+bindcode $mod+Control+44 resize grow   down  10 px or 5 ppt
+bindcode $mod+Control+45 resize shrink down  10 px or 5 ppt
+bindcode $mod+Control+46 resize grow   right 10 px or 5 ppt
 # Resize Containers, using cursor keys                    ($mod+Control+arrows)
 #bindsym $mod+Control+Left  resize shrink right 10 px or 5 ppt
 #bindsym $mod+Control+Down  resize grow   down  10 px or 5 ppt
@@ -416,10 +423,10 @@ bind $mod+Control+46 resize grow   right 10 px or 5 ppt
 bindsym $mod+r mode "resize"
 mode "resize" {
   # Vim-style
-  bind 43 resize shrink right 10 px or 5 ppt
-  bind 44 resize grow   down  10 px or 5 ppt
-  bind 45 resize shrink down  10 px or 5 ppt
-  bind 46 resize grow   right 10 px or 5 ppt
+  bindcode 43 resize shrink right 10 px or 5 ppt
+  bindcode 44 resize grow   down  10 px or 5 ppt
+  bindcode 45 resize shrink down  10 px or 5 ppt
+  bindcode 46 resize grow   right 10 px or 5 ppt
   # cursor keys
   #bindsym Left  resize shrink right 10 px or 5 ppt
   #bindsym Down  resize grow   down  10 px or 5 ppt
@@ -433,39 +440,39 @@ mode "resize" {
 }
 
 # Previous/Next Workspace                                           ($mod+[ui])
-bind $mod+30 workspace prev
-bind $mod+31 workspace next
+bindcode $mod+30 workspace prev
+bindcode $mod+31 workspace next
 
 # Back to last workspace                                               ($mod+')
-bind $mod+48 workspace back_and_forth
+bindcode $mod+48 workspace back_and_forth
 workspace_auto_back_and_forth yes
 
 # Select adjacent output (screen)                                 ($mod+[nm,.])
-bind $mod+57 output left
-bind $mod+58 output down
-bind $mod+59 output up
-bind $mod+60 output right
+bindcode $mod+57 output left
+bindcode $mod+58 output down
+bindcode $mod+59 output up
+bindcode $mod+60 output right
 
 # Move workspace to adjacent output (screen)                      ($mod+[nm,.])
-bind $mod+Shift+57 move workspace to output left
-bind $mod+Shift+58 move workspace to output down
-bind $mod+Shift+59 move workspace to output up
-bind $mod+Shift+60 move workspace to output right
+bindcode $mod+Shift+57 move workspace to output left
+bindcode $mod+Shift+58 move workspace to output down
+bindcode $mod+Shift+59 move workspace to output up
+bindcode $mod+Shift+60 move workspace to output right
 
 # Reload i3 configuration                                        ($mod+Shift+r)
-bind $mod+Shift+27 reload
+bindcode $mod+Shift+27 reload
 
 # Restart i3 inplace                                     ($mod+Shift+BackSpace)
-bind $mod+Shift+22 restart
+bindcode $mod+Shift+22 restart
 
 # Exit i3                                                 ($mod+Ctrl+BackSpace)
 # bind $mod+Control+22 exit
 # bind $mod+Control+22 exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
 #
 
-set $lock $(i3lock -f -c 000000 -t -i ~/.dotfiles/i3/screenlock.png -f)
+set $lock $(swaylock -f -c 000000 -t -i ~/.dotfiles/i3/screenlock.png -f)
 # Lock i3                                                    ($mod+Shift+Enter)
-bind $mod+Shift+36 exec $lock
+bindcode $mod+Shift+36 exec $lock
 # define your preferred screen lock
 # set $lock $(xdg-screensaver lock)
 # set $lock $(i3lock -c 000000 && sleep 1)
@@ -486,23 +493,23 @@ mode "$mode_system" {
     bindsym Escape mode "default"
 }
 # Le «fin» du bloc numérique
-bind $mod+87 mode "$mode_system"
+bindcode $mod+87 mode "$mode_system"
 # F10=76, 
 # Fin=115
-# bindsym $mod+End mode "$mode_system"
+bindsym $mod+End mode "$mode_system"
 
 # Split (horizontal/vertical)                                  ($mod[+Shift]+o)
-bind $mod+32       split v
-bind $mod+Shift+32 split h
-bind $mod+47       focus parent
+bindcode $mod+32       split v
+bindcode $mod+Shift+32 split h
+bindcode $mod+47       focus parent
 
 # Cycle through border styles                                          ($mod+b)
 # (note: does not apply to tabbed containers)
-bind $mod+56 border toggle
+bindcode $mod+56 border toggle
 
 
 # see bin/keyboard_switch                                              ($mod+z)
-bind $mod+52 exec ~/.dotfiles/bin/keyboard_switch
+bindcode $mod+52 exec ~/.dotfiles/bin/keyboard_switch
 
 # }}}
 
@@ -511,7 +518,7 @@ bind $mod+52 exec ~/.dotfiles/bin/keyboard_switch
 #|=============================================================================
 
 # Start a new terminal                                             ($mod+Enter)
-bind $mod+36 exec $terminal
+bindcode $mod+36 exec $terminal
 
 # Application launcher                                                 ($mod+p)
 # beware of gnome-settings-daemon:
@@ -520,7 +527,9 @@ bind $mod+36 exec $terminal
 #bind $mod+33 exec $launcher
 #bind $mod+33 exec dmenu_run_aliases -fn '-*-fixed-*-r-normal-*-*-120-*-*-*-*-iso8859-*' -nb '#000000' -nf '#FFFFFF' -sb '#1793d1'
 #bind $mod+33 exec $(dmenu_run -l 20 | sort -u | dmenu_run_aliases -l -fn 'Inconsolata' -h 21 -nb '#000000' -nf '#FFFFFF' -sb '#1793d1')
-bind $mod+33 exec dmenu_run -fn "Source Code Variable" -nb '#000000' -nf '#FFFFFF' -sb '#1793d1'
+# bind $mod+33 exec dmenu_run -fn "Source Code Variable" -nb '#000000' -nf '#FFFFFF' -sb '#1793d1'
+set $launcher $(dmenu_run | sort -u | dmenu -fn '-*-fixed-*-r-normal-*-*-120-*-*-*-*-iso8859-*' -nb '#000000' -nf '#FFFFFF' -sb '#1793d1')
+bindcode $mod+33 exec $launcher
 
 # Autostart (= personal startup script)
 #### exec /home/michael/bin/autoload.sh
@@ -534,14 +543,14 @@ exec $(/home/michael/.dotfiles/i3/autostart gtk)
 # bind $mod+58 exec gnome-system-monitor
 
 # Toggle Desktop Panel                                     ($mod+Control+Space)
-bind $mod+Control+65 exec panel-toggle
+bindcode $mod+Control+65 exec panel-toggle
 
 # pomodoro                                     (Fn+[F9|F10|Shift+F9|Shift+F10])
 # commands: status,pause,resume,start,stop,skip,reset,toggle
-bind $mod+75       exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py start"
-bind $mod+76       exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py toggle"
-bind $mod+Shift+75 exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py skip"
-bind $mod+Shift+76 exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py stop"
+bindcode $mod+75       exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py start"
+bindcode $mod+76       exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py toggle"
+bindcode $mod+Shift+75 exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py skip"
+bindcode $mod+Shift+76 exec "~/.dotfiles/i3/i3-gnome-pomodoro/pomodoro-client.py stop"
 
 # }}}
 #|=============================================================================
@@ -596,9 +605,9 @@ bindsym mod4+Shift+Right exec $(xdotool getactivewindow key shift+End)
 
 # Volume control (pulseaudio)                                  (mute|vol-|vol+)
 # http://ubuntuforums.org/showpost.php?p=10232181&postcount=9
-bind 121 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-mute/{system ("pacmd "$1" "$2" "($3=="yes"?"no":"yes"))}')
-bind 122 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-volume/{system ("pacmd "$1" "$2" "$3-1000)}')
-bind 123 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-volume/{system ("pacmd "$1" "$2" "$3+1000)}')
+bindcode 121 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-mute/{system ("pacmd "$1" "$2" "($3=="yes"?"no":"yes"))}')
+bindcode 122 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-volume/{system ("pacmd "$1" "$2" "$3-1000)}')
+bindcode 123 exec $(pacmd dump|awk --non-decimal-data '$1~/set-sink-volume/{system ("pacmd "$1" "$2" "$3+1000)}')
 # what about  pavucontrol?
 
 ### # Playlist control (cmus)                                            (Fn+arrow)
@@ -630,8 +639,8 @@ popup_during_fullscreen smart
 #bindsym XF86AudioNext exec clementine --next
 
 # use scracthpad                                              (mod + !)
-bind $mod+61 scratchpad show
-bind $mod+Shift+61 move scratchpad
+bindcode $mod+61 scratchpad show
+bindcode $mod+Shift+61 move scratchpad
 
 # ???                                                        (Fn+[F5|F6|F7|F8])
 #bind 246 exec $()
@@ -735,7 +744,7 @@ bindsym Control+XF86MonBrightnessDown exec "light -U -b 10"
 ##### bindsym XF86AudioMute        exec $volumepath -mn -t $statuscmd -u $statussig
 
 # WIFI (nm-applet in tray icon)
-exec --no-startup-id setxkbmap fr lafayette &
+# exec --no-startup-id setxkbmap fr lafayette &
 # exec --no-startup-id nm-applet --sm-disable &
 # exec --no-startup-id nm-applet
 #
@@ -745,3 +754,8 @@ for_window [title="Battery Warning"] sticky enable
 #
     exec --no-startup-id /home/michael/.dotfiles/i3/scripts/i3-battery-popup -s /home/michael/.dotfiles/i3/scripts/i3-battery-popup.wav -L 40 -l 10 -D -t 5m -n &
 
+# uniquement si sway
+# input type:keyboard {
+#     xkb_layout fr
+#     xkb_variant lafayette 
+# }
