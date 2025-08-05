@@ -10,25 +10,50 @@
 #  line_from_bottom=$(echo "$line_total - $line_start"|bc)
 #  tail -n $line_from_bottom >> /usr/share/X11/xkb/symbols/fr
 
-#
 
-current=$(setxkbmap -print | grep xkb_symbols | awk -F"+" '{print $2}')
 
-if [ $current == 'fr' ]; then
-  selected="fr lafayette"
-else
-  if [ $current == 'fr(lafayette)' ]; then
-    selected="us"
-    # xkbcomp -w9 /usr/share/X11/xkb/keymap/kaze/lafayette.xkb $DISPLAY
-  else
-    selected="fr"
-  fi
+if [[ "x11" == "$XDG_SESSION_TYPE" ]]; then
+    current=$(setxkbmap -print | grep xkb_symbols | awk -F"+" '{print $2}')
+    # echo "current = $current"
+
+    if [ "$current" == 'fr' ]; then
+      selected="fr lafayette"
+    else
+      if [ $current == 'fr(lafayette)' ]; then
+        selected="us"
+        # xkbcomp -w9 /usr/share/X11/xkb/keymap/kaze/lafayette.xkb $DISPLAY
+      else
+        selected="fr"
+      fi
+    fi
+    setxkbmap $selected
+    #LG=$(setxkbmap -print | grep xkb_symbols | awk -F"+" '{print $2}')
+    #echo "keyboard: "$LG" | "$line || exit 1
+    #if [ "$selected" == "fr lafayette" ]; then
+    #  echo "$selected" > /tmp/watch_keyboard
+    #else
+    #  rm -rf /tmp/watch_keyboard
+    #fi
 fi
-setxkbmap $selected
-#LG=$(setxkbmap -print | grep xkb_symbols | awk -F"+" '{print $2}') 
-#echo "keyboard: "$LG" | "$line || exit 1
-#if [ "$selected" == "fr lafayette" ]; then
-#  echo "$selected" > /tmp/watch_keyboard
-#else
-#  rm -rf /tmp/watch_keyboard
-#fi
+
+if [[ "wayland" == "$XDG_SESSION_TYPE" ]]; then
+    current=$(swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name')
+
+    # echo "current = $current"
+    if [ '"French"' == "$current" ]; then
+        sway input type:keyboard xkb_layout 'fr'
+        sway input type:keyboard xkb_variant 'lafayette'
+    fi
+    if [ '"French (Qwerty-Lafayette)"' == "$current" ]; then
+        sway input type:keyboard xkb_variant '""'
+        sway input type:keyboard xkb_layout 'us'
+        # selected="us"
+        # xkbcomp -w9 /usr/share/X11/xkb/keymap/kaze/lafayette.xkb $DISPLAY
+    fi
+
+    if [ "$current" == '"English (US)"' ]; then
+        sway input type:keyboard xkb_layout 'fr'
+        sway input type:keyboard xkb_variant '""'
+    fi
+    new=$(swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name')
+fi
