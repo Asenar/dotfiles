@@ -100,8 +100,8 @@ if __name__ == '__main__':
         j = json.loads(line)
         # insert information into the start of the json, but could be anywhere
         # CHANGE THIS LINE TO INSERT SOMETHING ELSE
-        pomodoro = get_pomodoro_status();
-        # pomodoro = "todo"
+        # pomodoro = get_pomodoro_status();
+        pomodoro = "todo"
         j.insert(0, {
           # 'full_text'  : '⌚  %s ' % pomodoro,
           'full_text'  : '%s ' % pomodoro,

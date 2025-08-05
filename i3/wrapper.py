@@ -1,4 +1,6 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
+
+# print("COUCOU")
 # -*- coding: utf-8 -*-
 
 #### http://code.zekjur.net/git/i3status/tree/contrib/wrapper.py
@@ -40,7 +42,10 @@ def get_keyboard():
    """ Get the current keyboard layout. """
    #return os.system('setxkbmap -print | grep xkb_symbols | awk -F"+" "{print $2}"')
    # output = commands.getoutput("setxkbmap -print | grep xkb_symbols | awk -F'+' '{print $2}'")
-   output = "pouet"
+   keyboard = {
+     "desc":"Pouet",
+     "color":"#ff8f00",
+   }
 
    if os.getenv("XDG_SESSION_TYPE") == "x11":
        output = subprocess.getoutput("setxkbmap -print | grep xkb_symbols | awk -F'+' '{print $2}'")
@@ -103,6 +108,7 @@ def read_line():
     except KeyboardInterrupt:
         sys.exit()
 
+# print("if main")
 if __name__ == '__main__':
     # Skip the first line which contains the version header.
     print_line(read_line())
@@ -133,6 +139,7 @@ if __name__ == '__main__':
 
         keyboard = get_keyboard();
         # print(keyboard)
+        # print(keyboard)
         j.insert(1, {
           'full_text' : '⌨ %s' % keyboard["desc"],
           'name'    : 'keyboard',
@@ -144,3 +151,6 @@ if __name__ == '__main__':
         #    : 'keyboard', 'color':"#80ff00"})
         # and echo back new encoded json
         print_line(prefix+json.dumps(j))
+        # print(json.dumps(j))
+
+# print("FIN")
