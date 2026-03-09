@@ -294,7 +294,7 @@ bindcode $mod+41 fullscreen
 
 # Switch between Tabbed/Stacking/Divided/Fullscreen modes         ($mod+x)
 #bind $mod+53 layout toggle all
-bindsym --release $mod+x exec --no-startup-id import /tmp/latest-screenshot.png
+bindcode $mod+53 exec grim -g "$(slurp -d)" /tmp/latest-screenshot.png
 
 # écran complet, touche impr ecran
 bindcode 107 exec --no-startup-id import /tmp/latest-printscreen.png
